@@ -780,7 +780,7 @@ function ProfileSettings({ profile }: { profile: Profile | null }) {
   );
 }
 function Support({ cases, notes }: { cases: Case[]; notes: Note[] }) {
-  const [threadId] = useState(() => {
+  const [threadId, setThreadId] = useState(() => {
       const existing = localStorage.getItem("northstar-support-thread");
       if (existing) return existing;
       const created = crypto.randomUUID();
@@ -834,6 +834,14 @@ function Support({ cases, notes }: { cases: Case[]; notes: Note[] }) {
       setBusy(false);
     }
   }
+  function startNewChat() {
+    const created = crypto.randomUUID();
+    localStorage.setItem("northstar-support-thread", created);
+    setThreadId(created);
+    setMessages([]);
+    setMessage("");
+    setError("");
+  }
   return (
     <div className="workspace support-workspace">
       <div className="page-title">
@@ -856,6 +864,14 @@ function Support({ cases, notes }: { cases: Case[]; notes: Note[] }) {
               <h2>Northstar Assistant</h2>
               <p>Database-grounded support · Human escalation</p>
             </div>
+            <button
+              type="button"
+              className="mini-button new-chat-button"
+              onClick={startNewChat}
+              disabled={busy}
+            >
+              <Plus /> New chat
+            </button>
           </div>
           {error && <div className="form-error agent-error">{error}</div>}
           <div className={`agent-messages ${messages.length ? "" : "empty"}`}>

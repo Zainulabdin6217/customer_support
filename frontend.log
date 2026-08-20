@@ -41,3 +41,7 @@ erations.css
 2:17:35 PM [vite] .env changed, restarting server...
 2:17:35 PM [vite] .env changed, restarting server...
 2:17:35 PM [vite] server restarted.
+12:00:45 PM [vite] (client) hmr update /src/BankApp.tsx
+12:00:49 PM [vite] (client) hmr update /src/BankApp.tsx
+12:00:54 PM [vite] (client) hmr update /src/BankApp.tsx
+12:00:56 PM [vite] (client) hmr update /src/bank.css
