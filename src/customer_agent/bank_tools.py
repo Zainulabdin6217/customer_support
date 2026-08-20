@@ -13,7 +13,7 @@ TOOLS = [
     {"type": "function", "function": {"name": "find_duplicate_transactions", "description": "Find likely repeated successful transfers made close together.", "parameters": {"type": "object", "properties": {}, "required": []}}},
     {"type": "function", "function": {"name": "get_cards", "description": "List the customer's cards and current status.", "parameters": {"type": "object", "properties": {}, "required": []}}},
     {"type": "function", "function": {"name": "list_cases", "description": "List the customer's existing support cases.", "parameters": {"type": "object", "properties": {}, "required": []}}},
-    {"type": "function", "function": {"name": "propose_action", "description": "Prepare a customer-confirmed sensitive action. This does not execute it.", "parameters": {"type": "object", "properties": {"action_type": {"type": "string", "enum": ["freeze_card", "create_case"]}, "card_id": {"type": "string"}, "category": {"type": "string"}, "subject": {"type": "string"}, "description": {"type": "string"}, "transaction_id": {"type": "string"}, "priority": {"type": "string", "enum": ["normal", "high", "urgent"]}}, "required": ["action_type"]}}},
+    {"type": "function", "function": {"name": "propose_action", "description": "Prepare a customer-confirmed sensitive action. This does not execute it - freeze_card additionally requires a bank specialist's approval before it takes effect.", "parameters": {"type": "object", "properties": {"action_type": {"type": "string", "enum": ["freeze_card", "create_case"]}, "card_id": {"type": "string"}, "frozen": {"type": "boolean", "description": "true to freeze the card, false to unfreeze it. Defaults to true."}, "category": {"type": "string"}, "subject": {"type": "string"}, "description": {"type": "string"}, "transaction_id": {"type": "string"}, "priority": {"type": "string", "enum": ["normal", "high", "urgent"]}}, "required": ["action_type"]}}},
 ]
 
 
@@ -41,7 +41,7 @@ def safe_action(proposed: dict, evidence: list[dict], message: str) -> dict | No
     known_transactions = {item["id"] for item in evidence if item["type"] == "transaction"}
     action_type = proposed.get("action_type")
     if action_type == "freeze_card" and proposed.get("card_id") in known_cards:
-        return {"type": "freeze_card", "card_id": proposed["card_id"]}
+        return {"type": "freeze_card", "card_id": proposed["card_id"], "frozen": proposed.get("frozen", True)}
     if action_type != "create_case":
         return None
     transaction_id = proposed.get("transaction_id")

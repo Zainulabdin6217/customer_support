@@ -2,7 +2,9 @@ import { FormEvent, useEffect, useState } from "react";
 import {
   ArrowDownLeft,
   ArrowUpRight,
+  Bell,
   Bot,
+  Check,
   CheckCircle2,
   CreditCard,
   Headphones,
@@ -18,6 +20,7 @@ import {
   ShieldAlert,
   Snowflake,
   Users,
+  X,
 } from "lucide-react";
 import { supabase } from "./supabase";
 import { sendAgentMessage } from "./bankApi";
@@ -79,6 +82,15 @@ type Note = {
   internal: boolean;
   created_at: string;
 };
+type Approval = {
+  id: string;
+  user_id: string;
+  action_type: string;
+  payload: Record<string, unknown>;
+  customer_message: string | null;
+  status: string;
+  created_at: string;
+};
 
 export default function BankApp() {
   const [profile, setProfile] = useState<Profile | null>(null),
@@ -88,6 +100,7 @@ export default function BankApp() {
     [beneficiaries, setBeneficiaries] = useState<Beneficiary[]>([]),
     [cards, setCards] = useState<Card[]>([]),
     [notes, setNotes] = useState<Note[]>([]),
+    [approvals, setApprovals] = useState<Approval[]>([]),
     [loading, setLoading] = useState(true),
     [error, setError] = useState("");
   const route = location.pathname;
@@ -105,7 +118,7 @@ export default function BankApp() {
         location.replace("/login");
         return;
       }
-      const [p, a, t, c, b, cardRows, noteRows] = await Promise.all([
+      const [p, a, t, c, b, cardRows, noteRows, approvalRows] = await Promise.all([
         supabase
           .from("profiles")
           .select("id,full_name,email,role")
@@ -140,6 +153,11 @@ export default function BankApp() {
           .from("case_notes")
           .select("id,case_id,body,internal,created_at")
           .order("created_at"),
+        supabase
+          .from("action_approvals")
+          .select("id,user_id,action_type,payload,customer_message,status,created_at")
+          .eq("status", "pending")
+          .order("created_at"),
       ]);
       if (p.error) setError(p.error.message);
       else {
@@ -155,8 +173,37 @@ export default function BankApp() {
       setBeneficiaries(b.data ?? []);
       setCards(cardRows.data ?? []);
       setNotes(noteRows.data ?? []);
+      setApprovals(approvalRows.data ?? []);
       setLoading(false);
     })();
+  }, []);
+  useEffect(() => {
+    if (!supabase) return;
+    const channel = supabase
+      .channel("action-approvals-live")
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "action_approvals" },
+        (change) => {
+          const row = change.new as Approval | undefined;
+          const removedId = (change.old as { id?: string } | undefined)?.id;
+          setApprovals((rows) => {
+            if (change.eventType === "DELETE" || !row) {
+              return rows.filter((item) => item.id !== removedId);
+            }
+            if (row.status !== "pending") {
+              return rows.filter((item) => item.id !== row.id);
+            }
+            return rows.some((item) => item.id === row.id)
+              ? rows.map((item) => (item.id === row.id ? row : item))
+              : [row, ...rows];
+          });
+        },
+      )
+      .subscribe();
+    return () => {
+      void supabase?.removeChannel(channel);
+    };
   }, []);
   async function logout() {
     await supabase?.auth.signOut();
@@ -190,6 +237,12 @@ export default function BankApp() {
           </a>
           <nav>
             <Nav href="/staff/cases" icon={<Users />} label="Case queue" />
+            <Nav
+              href="/staff/approvals"
+              icon={<Bell />}
+              label="Approvals"
+              badge={approvals.length}
+            />
           </nav>
           <div className="sidebar-foot">
             <button onClick={logout}>
@@ -208,7 +261,11 @@ export default function BankApp() {
             </div>
           </header>
           {error && <div className="form-error">{error}</div>}
-          <StaffCases cases={cases} notes={notes} />
+          {route === "/staff/approvals" ? (
+            <ApprovalsQueue approvals={approvals} />
+          ) : (
+            <StaffCases cases={cases} notes={notes} />
+          )}
         </main>
       </div>
     );
@@ -281,15 +338,18 @@ function Nav({
   href,
   icon,
   label,
+  badge,
 }: {
   href: string;
   icon: React.ReactNode;
   label: string;
+  badge?: number;
 }) {
   return (
     <a className={location.pathname === href ? "active" : ""} href={href}>
       {icon}
       <span>{label}</span>
+      {!!badge && <b className="nav-badge">{badge}</b>}
     </a>
   );
 }
@@ -780,7 +840,7 @@ function ProfileSettings({ profile }: { profile: Profile | null }) {
   );
 }
 function Support({ cases, notes }: { cases: Case[]; notes: Note[] }) {
-  const [threadId] = useState(() => {
+  const [threadId, setThreadId] = useState(() => {
       const existing = localStorage.getItem("northstar-support-thread");
       if (existing) return existing;
       const created = crypto.randomUUID();
@@ -834,6 +894,14 @@ function Support({ cases, notes }: { cases: Case[]; notes: Note[] }) {
       setBusy(false);
     }
   }
+  function startNewChat() {
+    const created = crypto.randomUUID();
+    localStorage.setItem("northstar-support-thread", created);
+    setThreadId(created);
+    setMessages([]);
+    setMessage("");
+    setError("");
+  }
   return (
     <div className="workspace support-workspace">
       <div className="page-title">
@@ -856,6 +924,14 @@ function Support({ cases, notes }: { cases: Case[]; notes: Note[] }) {
               <h2>Northstar Assistant</h2>
               <p>Database-grounded support · Human escalation</p>
             </div>
+            <button
+              type="button"
+              className="mini-button new-chat-button"
+              onClick={startNewChat}
+              disabled={busy}
+            >
+              <Plus /> New chat
+            </button>
           </div>
           {error && <div className="form-error agent-error">{error}</div>}
           <div className={`agent-messages ${messages.length ? "" : "empty"}`}>
@@ -941,6 +1017,69 @@ function Support({ cases, notes }: { cases: Case[]; notes: Note[] }) {
             />
           )}
         </section>
+      </div>
+    </div>
+  );
+}
+function ApprovalsQueue({ approvals }: { approvals: Approval[] }) {
+  const [busyId, setBusyId] = useState<string | null>(null),
+    [error, setError] = useState("");
+  async function decide(id: string, approve: boolean) {
+    if (!supabase) return;
+    setBusyId(id);
+    setError("");
+    const { error } = await supabase.rpc("staff_decide_approval", {
+      p_approval_id: id,
+      p_approve: approve,
+      p_note: null,
+    });
+    if (error) setError(error.message);
+    setBusyId(null);
+  }
+  return (
+    <div className="workspace">
+      <div className="page-title">
+        <div>
+          <p className="eyebrow">HUMAN APPROVAL</p>
+          <h1>Pending approvals</h1>
+          <p>Sensitive actions the agent cannot complete without your sign-off.</p>
+        </div>
+      </div>
+      {error && <div className="form-error">{error}</div>}
+      <div className="data-card approvals-card">
+        {approvals.length ? (
+          approvals.map((item) => (
+            <div className="approval-row" key={item.id}>
+              <div>
+                <strong>{item.action_type.replaceAll("_", " ")}</strong>
+                <small>{new Date(item.created_at).toLocaleString()}</small>
+                {item.customer_message && <p>&ldquo;{item.customer_message}&rdquo;</p>}
+                <code>{JSON.stringify(item.payload)}</code>
+              </div>
+              <div className="approval-actions">
+                <button
+                  className="mini-button"
+                  disabled={busyId === item.id}
+                  onClick={() => decide(item.id, true)}
+                >
+                  <Check /> Approve
+                </button>
+                <button
+                  className="mini-button danger"
+                  disabled={busyId === item.id}
+                  onClick={() => decide(item.id, false)}
+                >
+                  <X /> Reject
+                </button>
+              </div>
+            </div>
+          ))
+        ) : (
+          <Empty
+            title="Nothing waiting"
+            text="Approval requests from the agent will appear here the moment a customer confirms one."
+          />
+        )}
       </div>
     </div>
   );

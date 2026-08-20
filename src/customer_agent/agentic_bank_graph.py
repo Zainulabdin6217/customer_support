@@ -89,8 +89,10 @@ def build_bank_graph(service: SupabaseBankingService, openrouter_api_key: str = 
         if not action:
             return {"intent": "confirm", "reply": "There is no pending action to confirm."}
         if action["type"] == "freeze_card":
-            card = service.set_card_frozen(state["access_token"], action["card_id"], True)
-            return {"intent": "confirm", "reply": f"Your card ending {card['last_four']} is now frozen.", "evidence": [{"type": "card", "id": card["id"]}], "proposed_action": None}
+            payload = {"card_id": action["card_id"], "frozen": action.get("frozen", True)}
+            service.request_approval(state["access_token"], state["thread_id"], "freeze_card", payload, state["message"])
+            verb = "freeze" if payload["frozen"] else "unfreeze"
+            return {"intent": "pending_approval", "reply": f"Your request to {verb} this card has been sent to a Northstar specialist for approval. You'll be notified here once it's reviewed.", "proposed_action": None}
         case = service.create_case(state["access_token"], action["category"], action["subject"], action["description"], action.get("transaction_id"), None, action["priority"])
         return {"intent": "confirm", "reply": f"I created case {case['id']}. Status: {case['status']}. Human support can now review it.", "evidence": [{"type": "case", "id": case["id"]}], "proposed_action": None, "escalated": True}
 
