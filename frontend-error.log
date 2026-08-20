@@ -1,0 +1,112 @@
+$ vite "--" "--host" "127.0.0.1" "--port" "5173"
+2:45:11 PM [vite] (client) Pre-transform error: Failed to resolve import "./bank.css" from "src/main.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: D:/customer_agent/frontend/src/main.tsx:5:7
+  4  |  import Auth from "./Auth";
+  5  |  import BankApp from "./BankApp";
+  6  |  import "./bank.css";
+     |          ^
+  7  |  const authRoutes = ["/", "/login", "/register", "/forgot-password", "/reset-password"];
+  8  |  createRoot(document.getElementById("root")).render(/* @__PURE__ */ jsxDEV(StrictMode, { children: authRoutes.includes...
+2:45:11 PM [vite] Internal server error: Failed to resolve import "./bank.css" from "src/main.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: D:/customer_agent/frontend/src/main.tsx:5:7
+  4  |  import Auth from "./Auth";
+  5  |  import BankApp from "./BankApp";
+  6  |  import "./bank.css";
+     |          ^
+  7  |  const authRoutes = ["/", "/login", "/register", "/forgot-password", "/reset-password"];
+  8  |  createRoot(document.getElementById("root")).render(/* @__PURE__ */ jsxDEV(StrictMode, { children: authRoutes.includes...
+      at TransformPluginContext._formatLog (file:///D:/customer_agent/frontend/node_modules/.pnpm/vite@7.3.6/node_modules/vite/dist/node/chunks/config.js:29079:43)
+      at TransformPluginContext.error (file:///D:/customer_agent/frontend/node_modules/.pnpm/vite@7.3.6/node_modules/vite/dist/node/chunks/config.js:29076:14)
+      at normalizeUrl (file:///D:/customer_agent/frontend/node_modules/.pnpm/vite@7.3.6/node_modules/vite/dist/node/chunks/config.js:27199:18)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///D:/customer_agent/frontend/node_modules/.pnpm/vite@7.3.6/node_modules/vite/dist/node/chunks/config.js:27257:32
+      at async Promise.all (index 5)
+      at async TransformPluginContext.transform (file:///D:/customer_agent/frontend/node_modules/.pnpm/vite@7.3.6/node_modules/vite/dist/node/chunks/config.js:27225:4)
+      at async EnvironmentPluginContainer.transform (file:///D:/customer_agent/frontend/node_modules/.pnpm/vite@7.3.6/node_modules/vite/dist/node/chunks/config.js:28877:14)
+      at async loadAndTransform (file:///D:/customer_agent/frontend/node_modules/.pnpm/vite@7.3.6/node_modules/vite/dist/node/chunks/config.js:22746:26)
+      at async viteTransformMiddleware (file:///D:/customer_agent/frontend/node_modules/.pnpm/vite@7.3.6/node_modules/vite/dist/node/chunks/config.js:24622:20)
+2:45:11 PM [vite] (client) Pre-transform error: Failed to resolve import "./bank.css" from "src/main.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: D:/customer_agent/frontend/src/main.tsx:5:7
+  4  |  import Auth from "./Auth";
+  5  |  import BankApp from "./BankApp";
+  6  |  import "./bank.css";
+     |          ^
+  7  |  const authRoutes = ["/", "/login", "/register", "/forgot-password", "/reset-password"];
+  8  |  createRoot(document.getElementById("root")).render(/* @__PURE__ */ jsxDEV(StrictMode, { children: authRoutes.includes...
+2:45:11 PM [vite] Internal server error: Failed to resolve import "./bank.css" from "src/main.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: D:/customer_agent/frontend/src/main.tsx:5:7
+  4  |  import Auth from "./Auth";
+  5  |  import BankApp from "./BankApp";
+  6  |  import "./bank.css";
+     |          ^
+  7  |  const authRoutes = ["/", "/login", "/register", "/forgot-password", "/reset-password"];
+  8  |  createRoot(document.getElementById("root")).render(/* @__PURE__ */ jsxDEV(StrictMode, { children: authRoutes.includes...
+      at TransformPluginContext._formatLog (file:///D:/customer_agent/frontend/node_modules/.pnpm/vite@7.3.6/node_modules/vite/dist/node/chunks/config.js:29079:43)
+      at TransformPluginContext.error (file:///D:/customer_agent/frontend/node_modules/.pnpm/vite@7.3.6/node_modules/vite/dist/node/chunks/config.js:29076:14)
+      at normalizeUrl (file:///D:/customer_agent/frontend/node_modules/.pnpm/vite@7.3.6/node_modules/vite/dist/node/chunks/config.js:27199:18)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///D:/customer_agent/frontend/node_modules/.pnpm/vite@7.3.6/node_modules/vite/dist/node/chunks/config.js:27257:32
+      at async Promise.all (index 5)
+      at async TransformPluginContext.transform (file:///D:/customer_agent/frontend/node_modules/.pnpm/vite@7.3.6/node_modules/vite/dist/node/chunks/config.js:27225:4)
+      at async EnvironmentPluginContainer.transform (file:///D:/customer_agent/frontend/node_modules/.pnpm/vite@7.3.6/node_modules/vite/dist/node/chunks/config.js:28877:14)
+      at async loadAndTransform (file:///D:/customer_agent/frontend/node_modules/.pnpm/vite@7.3.6/node_modules/vite/dist/node/chunks/config.js:22746:26)
+      at async viteTransformMiddleware (file:///D:/customer_agent/frontend/node_modules/.pnpm/vite@7.3.6/node_modules/vite/dist/node/chunks/config.js:24622:20)
+2:45:14 PM [vite] (client) Pre-transform error: Failed to resolve import "./bank.css" from "src/main.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: D:/customer_agent/frontend/src/main.tsx:5:7
+  4  |  import Auth from "./Auth";
+  5  |  import BankApp from "./BankApp";
+  6  |  import "./bank.css";
+     |          ^
+  7  |  const authRoutes = ["/", "/login", "/register", "/forgot-password", "/reset-password"];
+  8  |  createRoot(document.getElementById("root")).render(/* @__PURE__ */ jsxDEV(StrictMode, { children: authRoutes.includes...
+2:45:14 PM [vite] Internal server error: Failed to resolve import "./bank.css" from "src/main.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: D:/customer_agent/frontend/src/main.tsx:5:7
+  4  |  import Auth from "./Auth";
+  5  |  import BankApp from "./BankApp";
+  6  |  import "./bank.css";
+     |          ^
+  7  |  const authRoutes = ["/", "/login", "/register", "/forgot-password", "/reset-password"];
+  8  |  createRoot(document.getElementById("root")).render(/* @__PURE__ */ jsxDEV(StrictMode, { children: authRoutes.includes...
+      at TransformPluginContext._formatLog (file:///D:/customer_agent/frontend/node_modules/.pnpm/vite@7.3.6/node_modules/vite/dist/node/chunks/config.js:29079:43)
+      at TransformPluginContext.error (file:///D:/customer_agent/frontend/node_modules/.pnpm/vite@7.3.6/node_modules/vite/dist/node/chunks/config.js:29076:14)
+      at normalizeUrl (file:///D:/customer_agent/frontend/node_modules/.pnpm/vite@7.3.6/node_modules/vite/dist/node/chunks/config.js:27199:18)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///D:/customer_agent/frontend/node_modules/.pnpm/vite@7.3.6/node_modules/vite/dist/node/chunks/config.js:27257:32
+      at async Promise.all (index 5)
+      at async TransformPluginContext.transform (file:///D:/customer_agent/frontend/node_modules/.pnpm/vite@7.3.6/node_modules/vite/dist/node/chunks/config.js:27225:4)
+      at async EnvironmentPluginContainer.transform (file:///D:/customer_agent/frontend/node_modules/.pnpm/vite@7.3.6/node_modules/vite/dist/node/chunks/config.js:28877:14)
+      at async loadAndTransform (file:///D:/customer_agent/frontend/node_modules/.pnpm/vite@7.3.6/node_modules/vite/dist/node/chunks/config.js:22746:26)
+2:45:14 PM [vite] (client) Pre-transform error: Failed to resolve import "./bank.css" from "src/main.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: D:/customer_agent/frontend/src/main.tsx:5:7
+  4  |  import Auth from "./Auth";
+  5  |  import BankApp from "./BankApp";
+  6  |  import "./bank.css";
+     |          ^
+  7  |  const authRoutes = ["/", "/login", "/register", "/forgot-password", "/reset-password"];
+  8  |  createRoot(document.getElementById("root")).render(/* @__PURE__ */ jsxDEV(StrictMode, { children: authRoutes.includes...
+2:45:14 PM [vite] Internal server error: Failed to resolve import "./bank.css" from "src/main.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: D:/customer_agent/frontend/src/main.tsx:5:7
+  4  |  import Auth from "./Auth";
+  5  |  import BankApp from "./BankApp";
+  6  |  import "./bank.css";
+     |          ^
+  7  |  const authRoutes = ["/", "/login", "/register", "/forgot-password", "/reset-password"];
+  8  |  createRoot(document.getElementById("root")).render(/* @__PURE__ */ jsxDEV(StrictMode, { children: authRoutes.includes...
+      at TransformPluginContext._formatLog (file:///D:/customer_agent/frontend/node_modules/.pnpm/vite@7.3.6/node_modules/vite/dist/node/chunks/config.js:29079:43)
+      at TransformPluginContext.error (file:///D:/customer_agent/frontend/node_modules/.pnpm/vite@7.3.6/node_modules/vite/dist/node/chunks/config.js:29076:14)
+      at normalizeUrl (file:///D:/customer_agent/frontend/node_modules/.pnpm/vite@7.3.6/node_modules/vite/dist/node/chunks/config.js:27199:18)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///D:/customer_agent/frontend/node_modules/.pnpm/vite@7.3.6/node_modules/vite/dist/node/chunks/config.js:27257:32
+      at async Promise.all (index 5)
+      at async TransformPluginContext.transform (file:///D:/customer_agent/frontend/node_modules/.pnpm/vite@7.3.6/node_modules/vite/dist/node/chunks/config.js:27225:4)
+      at async EnvironmentPluginContainer.transform (file:///D:/customer_agent/frontend/node_modules/.pnpm/vite@7.3.6/node_modules/vite/dist/node/chunks/config.js:28877:14)
+      at async loadAndTransform (file:///D:/customer_agent/frontend/node_modules/.pnpm/vite@7.3.6/node_modules/vite/dist/node/chunks/config.js:22746:26)
+      at async viteTransformMiddleware (file:///D:/customer_agent/frontend/node_modules/.pnpm/vite@7.3.6/node_modules/vite/dist/node/chunks/config.js:24622:20)

@@ -1,0 +1,43 @@
+
+  VITE v7.3.6  ready in 655 ms
+
+  ➜  Local:   http://127.0.0.1:5173/
+2:45:08 PM [vite] (client) hmr update /src/App.tsx
+2:45:10 PM [vite] (client) p3:22:03 PM [vite] .env changed, restarting server...
+3:22:03 PM [vite] server restarted.
+3:30:03 PM [vite] .env changed, restarting server...
+3:30:04 PM [vite] server restarted.
+5:03:56 PM [vite] .env changed, restarting server...
+5:03:56 PM [vite] (client) Re-optimizing dependencies because lockfile has changed
+5:03:56 PM [vite] server restarted.
+2:17:35 PM [vite] .env changed, restarting server...
+2:17:35 PM [vite] .env changed, restarting server...
+2:17:35 PM [vite] server restarted.
+erations.css
+3:07:47 PM [vite] (client) hmr update /src/BankApp.tsx
+3:08:20 PM [vite] (client) hmr update /src/BankApp.tsx
+3:09:00 PM [vite] (client) page reload src/main.tsx
+3:22:03 PM [vite] .env changed, restarting server...
+3:22:03 PM [vite] server restarted.
+3:30:03 PM [vite] .env changed, restarting server...
+3:30:04 PM [vite] server restarted.
+3:38:10 PM [vite] (client) hmr update /src/BankApp.tsx
+3:38:57 PM [vite] (client) hmr update /src/BankApp.tsx
+3:39:27 PM [vite] (client) hmr update /src/BankApp.tsx
+3:40:01 PM [vite] (client) hmr update /src/BankApp.tsx
+3:40:14 PM [vite] (client) hmr update /src/BankApp.tsx
+3:40:46 PM [vite] (client) hmr update /src/BankApp.tsx
+3:41:13 PM [vite] (client) page reload src/main.tsx
+3:41:28 PM [vite] (client) hmr update /src/Auth.tsx
+3:41:28 PM [vite] (client) page reload src/main.tsx
+3:42:02 PM [vite] (client) hmr update /src/Auth.tsx
+3:43:51 PM [vite] (client) hmr update /src/BankApp.tsx
+3:44:09 PM [vite] (client) page reload src/main.tsx
+4:10:13 PM [vite] (client) hmr update /src/Auth.tsx
+5:03:56 PM [vite] .env changed, restarting server...
+5:03:56 PM [vite] (client) Re-optimizing dependencies because lockfile has changed
+5:03:56 PM [vite] server restarted.
+8:46:02 PM [vite] (client) hmr update /src/BankApp.tsx
+2:17:35 PM [vite] .env changed, restarting server...
+2:17:35 PM [vite] .env changed, restarting server...
+2:17:35 PM [vite] server restarted.
