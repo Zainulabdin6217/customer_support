@@ -8,6 +8,7 @@ from typing import TypedDict
 class AgentState(TypedDict, total=False):
     user_id: str
     access_token: str
+    thread_id: str
     message: str
     history: list[dict]
     messages: list[dict]

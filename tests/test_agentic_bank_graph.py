@@ -23,6 +23,15 @@ class FakeService:
     def create_case(self, *_args):
         return {"id": "case_1", "status": "open"}
 
+    def request_approval(self, _token, thread_id, action_type, payload, message):
+        self.last_approval_request = {
+            "thread_id": thread_id,
+            "action_type": action_type,
+            "payload": payload,
+            "message": message,
+        }
+        return {"id": "approval_1", "status": "pending", **payload}
+
 
 def test_agent_uses_balance_tool_then_answers(monkeypatch):
     replies = iter([
@@ -45,7 +54,14 @@ def test_sensitive_action_needs_confirmation(monkeypatch):
     monkeypatch.setattr(agentic_bank_graph, "_call_model", lambda *_args: next(replies))
     service = FakeService()
     graph = agentic_bank_graph.build_bank_graph(service, "test-key")
-    proposed = graph.invoke({"user_id": "user_1", "access_token": "token", "message": "I lost my card"})
-    assert proposed["proposed_action"] == {"type": "freeze_card", "card_id": "card_1"}
-    confirmed = graph.invoke({"user_id": "user_1", "access_token": "token", "message": "confirm it", "proposed_action": proposed["proposed_action"]})
-    assert "now frozen" in confirmed["reply"]
+    proposed = graph.invoke({"user_id": "user_1", "access_token": "token", "thread_id": "thread_1", "message": "I lost my card"})
+    assert proposed["proposed_action"] == {"type": "freeze_card", "card_id": "card_1", "frozen": True}
+    confirmed = graph.invoke({"user_id": "user_1", "access_token": "token", "thread_id": "thread_1", "message": "confirm it", "proposed_action": proposed["proposed_action"]})
+    assert "specialist for approval" in confirmed["reply"]
+    assert confirmed["proposed_action"] is None
+    assert service.last_approval_request == {
+        "thread_id": "thread_1",
+        "action_type": "freeze_card",
+        "payload": {"card_id": "card_1", "frozen": True},
+        "message": "confirm it",
+    }

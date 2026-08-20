@@ -62,6 +62,7 @@ def bank_chat(
             {
                 "user_id": user_id,
                 "access_token": token,
+                "thread_id": payload.thread_id,
                 "message": payload.message,
                 "proposed_action": conversation.get("pending_action"),
                 "history": history,

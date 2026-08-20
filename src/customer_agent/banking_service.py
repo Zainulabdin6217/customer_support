@@ -176,3 +176,17 @@ class SupabaseBankingService:
         return self.rpc(
             token, "set_card_frozen", {"p_card_id": card_id, "p_frozen": frozen}
         )
+
+    def request_approval(
+        self, token: str, thread_key: str, action_type: str, payload: dict, message: str
+    ) -> dict:
+        return self.rpc(
+            token,
+            "agent_request_approval",
+            {
+                "p_thread_key": thread_key,
+                "p_action_type": action_type,
+                "p_payload": payload,
+                "p_customer_message": message,
+            },
+        )
